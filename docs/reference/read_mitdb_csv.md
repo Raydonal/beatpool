@@ -10,13 +10,13 @@ read_mitdb_csv(file, lead = c("MLII", "V5"))
 
 ## Arguments
 
-- file:
+  - file:
+    
+    Path to the `.csv` file.
 
-  Path to the `.csv` file.
-
-- lead:
-
-  One of `"MLII"` or `"V5"`.
+  - lead:
+    
+    One of `"MLII"` or `"V5"`.
 
 ## Value
 

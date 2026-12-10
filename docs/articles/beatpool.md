@@ -42,9 +42,8 @@ round(crossprod(bases[[1]]$T), 3)[1:4, 1:4]
 #> [4,]    0    0    0    1
 ```
 
-[`extract_bases()`](https://raydonal.github.io/beatpool/reference/extract_bases.md)
-returns one `bp_basis` object per record. The columns are orthonormal,
-but their signs, order and orientation are arbitrary.
+`extract_bases()` returns one `bp_basis` object per record. The columns
+are orthonormal, but their signs, order and orientation are arbitrary.
 
 ## Pooling
 
@@ -64,9 +63,9 @@ p_proc
 Pooling second moments is an alternative that requires no alignment at
 all. The assembled covariance
 
-\\ \hat\Sigma = \sum_h w_h Q_h \Lambda_h Q_h' \\
+\\\[ \\hat\\Sigma = \\sum\_h w\_h Q\_h \\Lambda\_h Q\_h' \\\]
 
-is invariant to any orthogonal transformation of \\Q_h\\, because the
+is invariant to any orthogonal transformation of \\(Q\_h\\), because the
 outer product absorbs it.
 
 ``` r
@@ -222,11 +221,10 @@ p_spec
 
 ## Comparing every operator
 
-[`pool_all()`](https://raydonal.github.io/beatpool/reference/pool_all.md)
-runs the operator families on the same bases and records the
-communication cost of each one. The spectral summary transmits
-`q * (p + 1)` numbers, the basis operators `p * q`, and the covariance
-`p * (p + 1) / 2`.
+`pool_all()` runs the operator families on the same bases and records
+the communication cost of each one. The spectral summary transmits `q *
+(p + 1)` numbers, the basis operators `p * q`, and the covariance `p *
+(p + 1) / 2`.
 
 ``` r
 all <- pool_all(sim$X, q = 10)
@@ -292,10 +290,9 @@ cl$metrics
 
 The pooled operator is meant to be transmitted, so the basis is only
 useful if its coefficients can be stored in few bits.
-[`rate_distortion()`](https://raydonal.github.io/beatpool/reference/rate_distortion.md)
-quantises each coefficient with a uniform scalar quantiser,
-entropy-codes the integer levels and charges the basis and the mean once
-per record, amortised over its beats.
+`rate_distortion()` quantises each coefficient with a uniform scalar
+quantiser, entropy-codes the integer levels and charges the basis and
+the mean once per record, amortised over its beats.
 
 ``` r
 rd <- rate_distortion(X_new, p_spec$T, k = 10,

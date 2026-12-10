@@ -10,13 +10,13 @@ compare_methods(values, reference = colnames(values)[1])
 
 ## Arguments
 
-- values:
+  - values:
+    
+    A data frame with one row per record and one column per method.
 
-  A data frame with one row per record and one column per method.
-
-- reference:
-
-  Name of the reference method.
+  - reference:
+    
+    Name of the reference method.
 
 ## Value
 

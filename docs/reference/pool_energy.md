@@ -1,7 +1,8 @@
 # Pool energy-normalised moments
 
 Diagonalises the average of the rank-q moments transmitted by the
-records. The cost per record is the same as that of \[pool_spectral()\].
+records. The cost per record is the same as that of
+\[pool\_spectral()\].
 
 ## Usage
 
@@ -11,17 +12,17 @@ pool_energy(moments, q_out = moments[[1]]$q, weights = NULL)
 
 ## Arguments
 
-- moments:
+  - moments:
+    
+    A list of `bp_moment` objects.
 
-  A list of `bp_moment` objects.
+  - q\_out:
+    
+    Number of components returned.
 
-- q_out:
-
-  Number of components returned.
-
-- weights:
-
-  Optional record weights.
+  - weights:
+    
+    Optional record weights.
 
 ## Value
 

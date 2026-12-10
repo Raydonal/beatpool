@@ -1,7 +1,7 @@
 # Read a WFDB header file
 
 Parses the `.hea` file of a WFDB record. Formats 212, 16 and 80 are
-supported by \[read_wfdb()\].
+supported by \[read\_wfdb()\].
 
 ## Usage
 
@@ -11,9 +11,9 @@ read_wfdb_header(file)
 
 ## Arguments
 
-- file:
-
-  Path to a `.hea` file.
+  - file:
+    
+    Path to a `.hea` file.
 
 ## Value
 

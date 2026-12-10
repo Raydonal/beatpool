@@ -10,13 +10,13 @@ plot_reconstruction(df, facet = NULL)
 
 ## Arguments
 
-- df:
+  - df:
+    
+    A data frame with columns `k`, `error` and `method`.
 
-  A data frame with columns `k`, `error` and `method`.
-
-- facet:
-
-  Optional faceting variable.
+  - facet:
+    
+    Optional faceting variable.
 
 ## Value
 

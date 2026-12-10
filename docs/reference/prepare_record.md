@@ -19,38 +19,38 @@ prepare_record(
 
 ## Arguments
 
-- x:
+  - x:
+    
+    Numeric ECG signal.
 
-  Numeric ECG signal.
+  - ann:
+    
+    Annotation data frame produced by \[read\_annotations()\].
 
-- ann:
+  - record:
+    
+    Record identifier.
 
-  Annotation data frame produced by \[read_annotations()\].
+  - fs:
+    
+    Sampling frequency.
 
-- record:
+  - wsize:
+    
+    Half-window size.
 
-  Record identifier.
+  - lead:
+    
+    Lead name.
 
-- fs:
+  - normalize:
+    
+    Normalisation method passed to \[segment\_beats()\].
 
-  Sampling frequency.
-
-- wsize:
-
-  Half-window size.
-
-- lead:
-
-  Lead name.
-
-- normalize:
-
-  Normalisation method passed to \[segment_beats()\].
-
-- drop_first_last:
-
-  Drop the first and last annotated beats.
+  - drop\_first\_last:
+    
+    Drop the first and last annotated beats.
 
 ## Value
 
-A matrix of beats with attributes, as returned by \[segment_beats()\].
+A matrix of beats with attributes, as returned by \[segment\_beats()\].

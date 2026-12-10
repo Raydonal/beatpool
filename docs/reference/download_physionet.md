@@ -18,25 +18,25 @@ download_physionet(
 
 ## Arguments
 
-- db:
+  - db:
+    
+    Database slug, such as `"mitdb"`, `"svdb"` or `"incartdb"`.
 
-  Database slug, such as `"mitdb"`, `"svdb"` or `"incartdb"`.
+  - dir:
+    
+    Destination directory.
 
-- dir:
+  - version:
+    
+    Database version.
 
-  Destination directory.
+  - ext:
+    
+    File extensions downloaded for each record.
 
-- version:
-
-  Database version.
-
-- ext:
-
-  File extensions downloaded for each record.
-
-- records:
-
-  Optional subset of records.
+  - records:
+    
+    Optional subset of records.
 
 ## Value
 

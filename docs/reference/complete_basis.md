@@ -10,9 +10,9 @@ complete_basis(T)
 
 ## Arguments
 
-- T:
-
-  A matrix with orthonormal columns.
+  - T:
+    
+    A matrix with orthonormal columns.
 
 ## Value
 

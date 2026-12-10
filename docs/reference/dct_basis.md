@@ -10,9 +10,9 @@ dct_basis(p)
 
 ## Arguments
 
-- p:
-
-  Number of time samples.
+  - p:
+    
+    Number of time samples.
 
 ## Value
 

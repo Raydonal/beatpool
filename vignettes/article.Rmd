@@ -35,8 +35,11 @@ source(system.file("article", "run_all.R", package = "beatpool"))
    `energy_moment()` with `pool_shared()`, and `dct_basis()`. It records the
    mean per-beat error, the ratio of traces, the rate of `rate_distortion()`
    and the separation of normal and ventricular beats.
-3. `03_summary.R` computes paired bootstrap intervals over records or patients
+3. `05_choose_C.R` (exploratory, run before the summary) lets the receiver
+   choose the number of shared bases with `cv_shared()`, inside each held-out
+   fold, and records the held-out error of that choice.
+4. `03_summary.R` computes paired bootstrap intervals over records or patients
    and writes the tables and `values.tex`.
-4. `04_figures.R` draws the figures.
+5. `04_figures.R` draws the figures.
 
 The scripts live in `system.file("article", package = "beatpool")`.

@@ -10,17 +10,17 @@ random_basis(p, q = p, seed = NULL)
 
 ## Arguments
 
-- p:
+  - p:
+    
+    Number of rows.
 
-  Number of rows.
+  - q:
+    
+    Number of columns.
 
-- q:
-
-  Number of columns.
-
-- seed:
-
-  Optional seed.
+  - seed:
+    
+    Optional seed.
 
 ## Value
 

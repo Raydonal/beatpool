@@ -19,35 +19,35 @@ gpa_bases(
 
 ## Arguments
 
-- bases:
+  - bases:
+    
+    A list of matrices or `bp_basis` objects.
 
-  A list of matrices or `bp_basis` objects.
+  - method:
+    
+    One of `"procrustes"`, `"bar"`, `"qr"` or `"mean"`.
 
-- method:
+  - q:
+    
+    Number of components to pool. Defaults to the smallest number of
+    columns among the inputs.
 
-  One of `"procrustes"`, `"bar"`, `"qr"` or `"mean"`.
+  - data:
+    
+    Optional list of beat matrices used to order the pooled columns by
+    average explained variance.
 
-- q:
+  - weights:
+    
+    Optional record weights.
 
-  Number of components to pool. Defaults to the smallest number of
-  columns among the inputs.
+  - tol:
+    
+    Convergence tolerance for the iterative algorithm.
 
-- data:
-
-  Optional list of beat matrices used to order the pooled columns by
-  average explained variance.
-
-- weights:
-
-  Optional record weights.
-
-- tol:
-
-  Convergence tolerance for the iterative algorithm.
-
-- max_iter:
-
-  Maximum number of iterations.
+  - max\_iter:
+    
+    Maximum number of iterations.
 
 ## Value
 

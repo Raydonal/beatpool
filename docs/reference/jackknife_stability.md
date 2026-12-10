@@ -10,13 +10,13 @@ jackknife_stability(loo, type = "rms")
 
 ## Arguments
 
-- loo:
+  - loo:
+    
+    A list returned by \[leave\_one\_out\_pool()\].
 
-  A list returned by \[leave_one_out_pool()\].
-
-- type:
-
-  Distance used between the full and leave-one-out bases.
+  - type:
+    
+    Distance used between the full and leave-one-out bases.
 
 ## Value
 

@@ -17,16 +17,16 @@ Pooling the bases entry by entry fails because principal components are
 defined up to signs, permutations and rotations. `beatpool` offers two
 families of solutions:
 
-- **Alignment-based pooling** removes the indeterminacy with an
-  orthogonal Procrustes rotation and then averages, or takes the
-  orthogonal Procrustes mean (the default), the column-normalised mean
-  or a QR retraction.
-- **Moment pooling** never aligns anything. Each site sends its leading
-  eigenpairs \\(Q_h, \lambda_h)\\ and the server assembles \\\hat\Sigma
-  = \sum_h w_h Q_h \Lambda_h Q_h'\\. The outer product is invariant to
-  any orthogonal transformation of \\Q_h\\, and the leading eigenvectors
-  of \\\hat\Sigma\\ are Eckart-Young optimal for the pooled second
-  moment.
+  - **Alignment-based pooling** removes the indeterminacy with an
+    orthogonal Procrustes rotation and then averages, or takes the
+    orthogonal Procrustes mean (the default), the column-normalised mean
+    or a QR retraction.
+  - **Moment pooling** never aligns anything. Each site sends its
+    leading eigenpairs \\((Q\_h, \\lambda\_h)\\) and the server
+    assembles \\(\\hat\\Sigma = \\sum\_h w\_h Q\_h \\Lambda\_h Q\_h'\\).
+    The outer product is invariant to any orthogonal transformation of
+    \\(Q\_h\\), and the leading eigenvectors of \\(\\hat\\Sigma\\) are
+    Eckart-Young optimal for the pooled second moment.
 
 ## Installation
 
@@ -68,24 +68,24 @@ b <- pca_basis(X, q = 10)
 
 ## Main functions
 
-| Task           | Functions                                                                                                                                                                                                                                                                                                                                                                                                                           |
-|----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Bases          | [`pca_basis()`](https://raydonal.github.io/beatpool/reference/pca_basis.md), [`dhmt_basis()`](https://raydonal.github.io/beatpool/reference/dhmt_basis.md), [`dct_basis()`](https://raydonal.github.io/beatpool/reference/dct_basis.md), [`random_basis()`](https://raydonal.github.io/beatpool/reference/random_basis.md)                                                                                                          |
-| Alignment      | [`align_basis()`](https://raydonal.github.io/beatpool/reference/align_basis.md), [`principal_angles()`](https://raydonal.github.io/beatpool/reference/principal_angles.md), [`subspace_distance()`](https://raydonal.github.io/beatpool/reference/subspace_distance.md)                                                                                                                                                             |
-| Pooling        | [`pool_bases()`](https://raydonal.github.io/beatpool/reference/pool_bases.md), [`pool_spectral()`](https://raydonal.github.io/beatpool/reference/pool_spectral.md), [`hierarchical_pool()`](https://raydonal.github.io/beatpool/reference/hierarchical_pool.md), [`pool_covariance()`](https://raydonal.github.io/beatpool/reference/pool_covariance.md), [`pool_all()`](https://raydonal.github.io/beatpool/reference/pool_all.md) |
-| Reconstruction | [`reconstruction_error()`](https://raydonal.github.io/beatpool/reference/reconstruction_error.md), [`compress_beats()`](https://raydonal.github.io/beatpool/reference/compress_beats.md), [`plot_cost_error()`](https://raydonal.github.io/beatpool/reference/plot_cost_error.md)                                                                                                                                                   |
-| Clustering     | [`cluster_beats()`](https://raydonal.github.io/beatpool/reference/cluster_beats.md), [`ari()`](https://raydonal.github.io/beatpool/reference/ari.md), [`purity()`](https://raydonal.github.io/beatpool/reference/purity.md), [`prop_correct()`](https://raydonal.github.io/beatpool/reference/prop_correct.md)                                                                                                                      |
-| Stability      | [`leave_one_out_pool()`](https://raydonal.github.io/beatpool/reference/leave_one_out_pool.md), [`jackknife_stability()`](https://raydonal.github.io/beatpool/reference/jackknife_stability.md), [`bootstrap_ci()`](https://raydonal.github.io/beatpool/reference/bootstrap_ci.md)                                                                                                                                                   |
-| Simulation     | [`simulate_beats()`](https://raydonal.github.io/beatpool/reference/simulate_beats.md), [`corrupt_basis()`](https://raydonal.github.io/beatpool/reference/corrupt_basis.md)                                                                                                                                                                                                                                                          |
-| WFDB           | [`read_wfdb()`](https://raydonal.github.io/beatpool/reference/read_wfdb.md), [`read_annotations()`](https://raydonal.github.io/beatpool/reference/read_annotations.md), [`prepare_record()`](https://raydonal.github.io/beatpool/reference/prepare_record.md)                                                                                                                                                                       |
+| Task           | Functions                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------- |
+| Bases          | `pca_basis()`, `dhmt_basis()`, `dct_basis()`, `random_basis()`                              |
+| Alignment      | `align_basis()`, `principal_angles()`, `subspace_distance()`                                |
+| Pooling        | `pool_bases()`, `pool_spectral()`, `hierarchical_pool()`, `pool_covariance()`, `pool_all()` |
+| Reconstruction | `reconstruction_error()`, `compress_beats()`, `plot_cost_error()`                           |
+| Clustering     | `cluster_beats()`, `ari()`, `purity()`, `prop_correct()`                                    |
+| Stability      | `leave_one_out_pool()`, `jackknife_stability()`, `bootstrap_ci()`                           |
+| Simulation     | `simulate_beats()`, `corrupt_basis()`                                                       |
+| WFDB           | `read_wfdb()`, `read_annotations()`, `prepare_record()`                                     |
 
 ## Documentation
 
-- [`vignette("beatpool")`](https://raydonal.github.io/beatpool/articles/beatpool.md)
-  walks through simulation, pooling, reconstruction and clustering.
-- The pkgdown site documents every exported function.
-- The manuscript in `paper/` derives the invariance and optimality
-  results and reports the MIT-BIH, SVDB and financial experiments.
+  - `vignette("beatpool")` walks through simulation, pooling,
+    reconstruction and clustering.
+  - The pkgdown site documents every exported function.
+  - The manuscript in `paper/` derives the invariance and optimality
+    results and reports the MIT-BIH, SVDB and financial experiments.
 
 ## Citation
 

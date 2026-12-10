@@ -10,21 +10,21 @@ compress_beats(X, T, k = ncol(T), center = TRUE)
 
 ## Arguments
 
-- X:
+  - X:
+    
+    A beat matrix.
 
-  A beat matrix.
+  - T:
+    
+    A basis matrix.
 
-- T:
+  - k:
+    
+    Number of components.
 
-  A basis matrix.
-
-- k:
-
-  Number of components.
-
-- center:
-
-  Center before projecting.
+  - center:
+    
+    Center before projecting.
 
 ## Value
 

@@ -12,21 +12,21 @@ plot_cost_error(x, error, labels = names(error), k = 3L)
 
 ## Arguments
 
-- x:
+  - x:
+    
+    A `bp_poolall` object or a named numeric vector of costs.
 
-  A `bp_poolall` object or a named numeric vector of costs.
+  - error:
+    
+    A named numeric vector of reconstruction errors.
 
-- error:
+  - labels:
+    
+    Optional labels, one per operator. Defaults to the names.
 
-  A named numeric vector of reconstruction errors.
-
-- labels:
-
-  Optional labels, one per operator. Defaults to the names.
-
-- k:
-
-  Number of coefficients, used in the axis label only.
+  - k:
+    
+    Number of coefficients, used in the axis label only.
 
 ## Value
 

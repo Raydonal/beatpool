@@ -1,9 +1,8 @@
 # Align a basis to a reference basis
 
-Finds the orthogonal matrix `O` that maximises
-`trace(t(ref) %*% Q %*% O)`. This removes the sign, permutation and
-rotation indeterminacy of principal component bases before they are
-pooled.
+Finds the orthogonal matrix `O` that maximises `trace(t(ref) %*% Q %*%
+O)`. This removes the sign, permutation and rotation indeterminacy of
+principal component bases before they are pooled.
 
 ## Usage
 
@@ -13,13 +12,13 @@ align_basis(Q, ref)
 
 ## Arguments
 
-- Q:
+  - Q:
+    
+    A basis to align.
 
-  A basis to align.
-
-- ref:
-
-  The reference basis.
+  - ref:
+    
+    The reference basis.
 
 ## Value
 

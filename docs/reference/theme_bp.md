@@ -10,9 +10,9 @@ theme_bp(base_size = 12)
 
 ## Arguments
 
-- base_size:
-
-  Base font size.
+  - base\_size:
+    
+    Base font size.
 
 ## Value
 

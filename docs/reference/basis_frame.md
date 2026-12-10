@@ -10,9 +10,9 @@ basis_frame(T)
 
 ## Arguments
 
-- T:
-
-  A basis matrix.
+  - T:
+    
+    A basis matrix.
 
 ## Value
 

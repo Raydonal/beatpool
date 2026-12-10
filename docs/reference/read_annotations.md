@@ -12,9 +12,9 @@ read_annotations(file)
 
 ## Arguments
 
-- file:
-
-  Path to a `.atr` (or other annotation) file.
+  - file:
+    
+    Path to a `.atr` (or other annotation) file.
 
 ## Value
 

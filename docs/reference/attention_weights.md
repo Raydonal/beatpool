@@ -1,18 +1,19 @@
 # Attention weights over transmitted moments
 
 Scores each transmitted moment against a query moment and turns the
-scores into weights. The key of record \\h\\ is the projector \\P_h\\
-onto its leading `k` eigenvectors. With `score = "energy"` the score is
-\\s_h = tr(P_h R_0)\\, where \\R_0\\ is the energy-normalised moment of
-the query; when \\R_0\\ is the full moment of a set of beats, \\1 -
-s_h\\ is their mean per-beat relative error in the basis of record
-\\h\\. With `score = "projection"` the score is \\tr(P_h P_0)/k\\,
-symmetric in the two subspaces, where \\P_0\\ projects onto the leading
-`k` eigenvectors of \\R_0\\. With `score = "cosine"` it is the cosine
-between \\R_0\\ and \\M_h\\ in the Frobenius inner product. The scores
-depend on the eigenvectors only through \\P_h\\ or \\M_h\\, and are
-therefore unchanged by their signs, order or any rotation within the
-retained subspace.
+scores into weights. The key of record \\(h\\) is the projector
+\\(P\_h\\) onto its leading `k` eigenvectors. With `score = "energy"`
+the score is \\(s\_h = tr(P\_h R\_0)\\), where \\(R\_0\\) is the
+energy-normalised moment of the query; when \\(R\_0\\) is the full
+moment of a set of beats, \\(1 - s\_h\\) is their mean per-beat relative
+error in the basis of record \\(h\\). With `score = "projection"` the
+score is \\(tr(P\_h P\_0)/k\\), symmetric in the two subspaces, where
+\\(P\_0\\) projects onto the leading `k` eigenvectors of \\(R\_0\\).
+With `score = "cosine"` it is the cosine between \\(R\_0\\) and
+\\(M\_h\\) in the Frobenius inner product. The scores depend on the
+eigenvectors only through \\(P\_h\\) or \\(M\_h\\), and are therefore
+unchanged by their signs, order or any rotation within the retained
+subspace.
 
 ## Usage
 
@@ -31,50 +32,50 @@ attention_weights(
 
 ## Arguments
 
-- query:
+  - query:
+    
+    A `bp_moment` object, a \\(p \\times p\\) moment matrix or a beat
+    matrix, from which a full-rank energy moment is computed.
 
-  A `bp_moment` object, a \\p \times p\\ moment matrix or a beat matrix,
-  from which a full-rank energy moment is computed.
+  - moments:
+    
+    A list of `bp_moment` objects.
 
-- moments:
+  - k:
+    
+    Dimension of the keys.
 
-  A list of `bp_moment` objects.
+  - tau:
+    
+    Temperature. `Inf` gives equal weights and `0` puts all weight on
+    the highest score, shared among ties.
 
-- k:
+  - top:
+    
+    Optional number of largest weights kept, the others set to zero and
+    the kept ones renormalised. A compressor then transmits `top`
+    indices and weights instead of one weight per record.
 
-  Dimension of the keys.
+  - score:
+    
+    One of `"energy"`, `"projection"` or `"cosine"`.
 
-- tau:
+  - normalize:
+    
+    `"softmax"`, or `"sparsemax"`, the Euclidean projection of
+    \\(s/\\tau\\) onto the simplex, which sets low scores to zero.
 
-  Temperature. `Inf` gives equal weights and `0` puts all weight on the
-  highest score, shared among ties.
-
-- top:
-
-  Optional number of largest weights kept, the others set to zero and
-  the kept ones renormalised. A compressor then transmits `top` indices
-  and weights instead of one weight per record.
-
-- score:
-
-  One of `"energy"`, `"projection"` or `"cosine"`.
-
-- normalize:
-
-  `"softmax"`, or `"sparsemax"`, the Euclidean projection of \\s/\tau\\
-  onto the simplex, which sets low scores to zero.
-
-- sink:
-
-  Optional offset of an extra key, the mean of the transmitted moments,
-  whose score is its own score plus `sink`. Its weight, in the attribute
-  `sink`, goes to the population moment.
+  - sink:
+    
+    Optional offset of an extra key, the mean of the transmitted
+    moments, whose score is its own score plus `sink`. Its weight, in
+    the attribute `sink`, goes to the population moment.
 
 ## Value
 
 A vector of weights over the records, with the scores in the attribute
 `scores`, the weight of the extra key in `sink` and the effective number
-of records \\1 / \sum_h w_h^2\\ in `n_eff`.
+of records \\(1 / \\sum\_h w\_h^2\\) in `n_eff`.
 
 ## Examples
 

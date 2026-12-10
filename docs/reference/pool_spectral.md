@@ -1,12 +1,12 @@
 # Pool second moments from per-record spectral summaries
 
-Each record is summarised by its leading eigenpairs \\(Q_h, \lambda_h)\\
-and the pooled covariance is assembled as \$\$\hat\Sigma = \sum_h w_h
-Q_h \Lambda_h Q_h'.\$\$ The outer product is invariant to signs,
-permutations and rotations of \\Q_h\\, so no alignment is needed. When
-`residual = TRUE` the variance outside the retained subspace is spread
-over its orthogonal complement, which keeps the trace of each record
-covariance intact.
+Each record is summarised by its leading eigenpairs \\((Q\_h,
+\\lambda\_h)\\) and the pooled covariance is assembled as $$\\hat\\Sigma
+= \\sum\_h w\_h Q\_h \\Lambda\_h Q\_h'.$$ The outer product is invariant
+to signs, permutations and rotations of \\(Q\_h\\), so no alignment is
+needed. When `residual = TRUE` the variance outside the retained
+subspace is spread over its orthogonal complement, which keeps the trace
+of each record covariance intact.
 
 ## Usage
 
@@ -23,29 +23,29 @@ pool_spectral(
 
 ## Arguments
 
-- bases:
+  - bases:
+    
+    A list of `bp_basis` objects.
 
-  A list of `bp_basis` objects.
+  - q:
+    
+    Number of leading eigenpairs used in the per-record summaries.
 
-- q:
+  - q\_out:
+    
+    Number of components returned. It may exceed `q`.
 
-  Number of leading eigenpairs used in the per-record summaries.
+  - weights:
+    
+    Optional record weights.
 
-- q_out:
+  - residual:
+    
+    Impute the residual variance over the discarded subspace.
 
-  Number of components returned. It may exceed `q`.
-
-- weights:
-
-  Optional record weights.
-
-- residual:
-
-  Impute the residual variance over the discarded subspace.
-
-- return_cov:
-
-  Return the assembled covariance matrix as well.
+  - return\_cov:
+    
+    Return the assembled covariance matrix as well.
 
 ## Value
 

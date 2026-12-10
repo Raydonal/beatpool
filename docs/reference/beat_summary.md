@@ -10,9 +10,9 @@ beat_summary(X)
 
 ## Arguments
 
-- X:
-
-  A beat matrix.
+  - X:
+    
+    A beat matrix.
 
 ## Value
 

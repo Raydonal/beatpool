@@ -1,4 +1,20 @@
-# beatpool (development version)
+# beatpool 0.3.0
+
+* In the table and figure of bit rates written by the article scripts, local
+  PCA is labelled "Local PCA, basis sent": there it pays for its basis and is
+  no longer an oracle. No number changes.
+
+* New `cv_shared()`: the receiver chooses the number of shared bases by
+  leave-one-group-out cross-validation on the transmitted moments alone. Since
+  each normalised beat has unit norm, `tr(R_h) = 1`, and the error of any basis
+  on a record is known to within the tail `1 - sum(values)` of its moment.
+
+* `pool_shared()` computes the scores of all records in one matrix product and
+  keeps a record in its group when that group ties for the best, so that no
+  assignment recurs. The fitted bases and groups of the article are unchanged.
+
+* New article step `05_choose_C.R` (exploratory): nested evaluation of the
+  choice of the number of shared bases at the receiver.
 
 * The article scripts write the table of held-out errors at k = 3 and k = 10,
   and the share of the distance between moment pooling and local PCA closed by

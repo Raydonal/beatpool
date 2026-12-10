@@ -12,13 +12,13 @@ prop_correct(cluster, truth)
 
 ## Arguments
 
-- cluster:
+  - cluster:
+    
+    Cluster labels.
 
-  Cluster labels.
-
-- truth:
-
-  True labels.
+  - truth:
+    
+    True labels.
 
 ## Value
 

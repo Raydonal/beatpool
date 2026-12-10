@@ -1,10 +1,10 @@
 # Energy-normalised moment of one record
 
 Centres the beats, divides each one by its norm and returns the leading
-eigenpairs of the resulting moment \\R_h = n_h^{-1} \sum_i x\_{hi}
-x\_{hi}^T / \\x\_{hi}\\^2\\. For a matrix \\T\\ with orthonormal
-columns, the mean per-beat relative error of the record is \\1 - tr(T^T
-R_h T)\\, so that the moment targets that error directly. The sample
+eigenpairs of the resulting moment \\(R\_h = n\_h^{-1} \\sum\_i x\_{hi}
+x\_{hi}^T / \\|x\_{hi}\\|^2\\). For a matrix \\(T\\) with orthonormal
+columns, the mean per-beat relative error of the record is \\(1 - tr(T^T
+R\_h T)\\), so that the moment targets that error directly. The sample
 covariance targets the ratio of traces instead.
 
 ## Usage
@@ -15,13 +15,13 @@ energy_moment(X, q = 10L)
 
 ## Arguments
 
-- X:
+  - X:
+    
+    A beat matrix with beats in rows.
 
-  A beat matrix with beats in rows.
-
-- q:
-
-  Number of eigenpairs retained.
+  - q:
+    
+    Number of eigenpairs retained.
 
 ## Value
 

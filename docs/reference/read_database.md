@@ -15,25 +15,25 @@ read_database(dir, wsize, lead = NULL, min_beats = 100L, normalize = "segment")
 
 ## Arguments
 
-- dir:
+  - dir:
+    
+    Directory with the `.hea`, `.dat` and `.atr` files.
 
-  Directory with the `.hea`, `.dat` and `.atr` files.
+  - wsize:
+    
+    Half window in samples; a beat has `2 * wsize + 1` samples.
 
-- wsize:
+  - lead:
+    
+    Signal description to read, or `NULL` for the first signal.
 
-  Half window in samples; a beat has `2 * wsize + 1` samples.
+  - min\_beats:
+    
+    Minimum number of beats of a record.
 
-- lead:
-
-  Signal description to read, or `NULL` for the first signal.
-
-- min_beats:
-
-  Minimum number of beats of a record.
-
-- normalize:
-
-  Passed to \[prepare_record()\].
+  - normalize:
+    
+    Passed to \[prepare\_record()\].
 
 ## Value
 

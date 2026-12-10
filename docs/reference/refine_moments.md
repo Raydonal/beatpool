@@ -1,12 +1,12 @@
 # Self-attention among records with doubly stochastic weights
 
-Replaces each transmitted moment by an average of all of them, \\\tilde
-M_j = \sum_h A\_{jh} M_h\\, with \\A = D K D\\, \\K\_{jh} = \exp\\tr(P_j
-P_h)/(k\tau)\\\\ and \\D\\ diagonal, found by Sinkhorn iterations so
-that every row and column of \\A\\ sums to one. Because \\K\\ is
-symmetric, so is \\A\\: each record gives as much weight as it receives,
-and no record dominates the refined set. The receiver can do this with
-what it holds.
+Replaces each transmitted moment by an average of all of them,
+\\(\\tilde M\_j = \\sum\_h A\_{jh} M\_h\\), with \\(A = D K D\\),
+\\(K\_{jh} = \\exp\\{tr(P\_j P\_h)/(k\\tau)\\}\\) and \\(D\\) diagonal,
+found by Sinkhorn iterations so that every row and column of \\(A\\)
+sums to one. Because \\(K\\) is symmetric, so is \\(A\\): each record
+gives as much weight as it receives, and no record dominates the refined
+set. The receiver can do this with what it holds.
 
 ## Usage
 
@@ -16,21 +16,21 @@ refine_moments(moments, k, tau, iters = 500L)
 
 ## Arguments
 
-- moments:
+  - moments:
+    
+    A list of `bp_moment` objects.
 
-  A list of `bp_moment` objects.
+  - k:
+    
+    Dimension of the projectors.
 
-- k:
+  - tau:
+    
+    Temperature.
 
-  Dimension of the projectors.
-
-- tau:
-
-  Temperature.
-
-- iters:
-
-  Maximum number of Sinkhorn iterations.
+  - iters:
+    
+    Maximum number of Sinkhorn iterations.
 
 ## Value
 

@@ -9,11 +9,11 @@ heterogeneous heartbeat populations.
 
 Useful links:
 
-- <https://github.com/Raydonal/beatpool>
+  - <https://github.com/Raydonal/beatpool>
 
-- <https://raydonal.github.io/beatpool/>
+  - <https://raydonal.github.io/beatpool/>
 
-- Report bugs at <https://github.com/Raydonal/beatpool/issues>
+  - Report bugs at <https://github.com/Raydonal/beatpool/issues>
 
 ## Author
 
@@ -22,5 +22,6 @@ Useful links:
 
 Authors:
 
-- Raydonal Ospina <raydonalmartinez@ufba.br>
-  ([ORCID](https://orcid.org/0000-0002-9884-9090)) \[copyright holder\]
+  - Raydonal Ospina <raydonalmartinez@ufba.br>
+    ([ORCID](https://orcid.org/0000-0002-9884-9090)) \[copyright
+    holder\]

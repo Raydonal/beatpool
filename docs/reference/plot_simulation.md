@@ -10,25 +10,25 @@ plot_simulation(df, x, y, colour = "method", facet = NULL)
 
 ## Arguments
 
-- df:
+  - df:
+    
+    A data frame.
 
-  A data frame.
+  - x:
+    
+    Column mapped to the horizontal axis.
 
-- x:
+  - y:
+    
+    Column mapped to the vertical axis.
 
-  Column mapped to the horizontal axis.
+  - colour:
+    
+    Column mapped to colour.
 
-- y:
-
-  Column mapped to the vertical axis.
-
-- colour:
-
-  Column mapped to colour.
-
-- facet:
-
-  Optional faceting variable.
+  - facet:
+    
+    Optional faceting variable.
 
 ## Value
 

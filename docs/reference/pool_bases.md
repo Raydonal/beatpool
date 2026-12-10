@@ -27,58 +27,58 @@ pool_bases(
 
 ## Arguments
 
-- bases:
+  - bases:
+    
+    A list of matrices or `bp_basis` objects.
 
-  A list of matrices or `bp_basis` objects.
+  - method:
+    
+    One of `"procrustes"`, `"bar"`, `"qr"` or `"mean"`.
 
-- method:
+  - align:
+    
+    Align the bases before pooling. Alignment removes the sign,
+    permutation and rotation indeterminacy of principal components.
 
-  One of `"procrustes"`, `"bar"`, `"qr"` or `"mean"`.
+  - ref:
+    
+    Reference used by the one-step alignment: an integer index into
+    `bases`, or a matrix. Ignored when `iterations > 1`.
 
-- align:
+  - iterations:
+    
+    Number of alignment/pooling iterations. Values greater than one run
+    generalised Procrustes analysis.
 
-  Align the bases before pooling. Alignment removes the sign,
-  permutation and rotation indeterminacy of principal components.
+  - q:
+    
+    Number of components to pool. Defaults to the smallest number of
+    columns among the inputs.
 
-- ref:
+  - data:
+    
+    Optional list of beat matrices used to order the pooled columns by
+    average explained variance.
 
-  Reference used by the one-step alignment: an integer index into
-  `bases`, or a matrix. Ignored when `iterations > 1`.
+  - weights:
+    
+    Optional record weights.
 
-- iterations:
+  - tol:
+    
+    Convergence tolerance for the iterative algorithm.
 
-  Number of alignment/pooling iterations. Values greater than one run
-  generalised Procrustes analysis.
+  - max\_iter:
+    
+    Maximum number of iterations.
 
-- q:
+  - robust:
+    
+    Apply robust reweighting to downweight outlying records.
 
-  Number of components to pool. Defaults to the smallest number of
-  columns among the inputs.
-
-- data:
-
-  Optional list of beat matrices used to order the pooled columns by
-  average explained variance.
-
-- weights:
-
-  Optional record weights.
-
-- tol:
-
-  Convergence tolerance for the iterative algorithm.
-
-- max_iter:
-
-  Maximum number of iterations.
-
-- robust:
-
-  Apply robust reweighting to downweight outlying records.
-
-- robust_c:
-
-  Tuning constant for the robust weights.
+  - robust\_c:
+    
+    Tuning constant for the robust weights.
 
 ## Value
 

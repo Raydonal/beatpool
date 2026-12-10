@@ -10,13 +10,13 @@ plot_mean_beat(X, ribbon = TRUE)
 
 ## Arguments
 
-- X:
+  - X:
+    
+    A beat matrix.
 
-  A beat matrix.
-
-- ribbon:
-
-  Draw a pointwise confidence band.
+  - ribbon:
+    
+    Draw a pointwise confidence band.
 
 ## Value
 

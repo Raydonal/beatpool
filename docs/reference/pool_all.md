@@ -1,11 +1,11 @@
 # All pooling operators at once
 
 Runs the operator families compared in the paper on a common set of
-local bases and returns their \\p \times q\\ operators, together with
+local bases and returns their \\(p \\times q\\) operators, together with
 the number of values each operator transmits per record. The function is
 the programmatic counterpart of the comparison tables: the returned
-matrices can be passed to \[reconstruction_error()\] or
-\[subspace_distance()\].
+matrices can be passed to \[reconstruction\_error()\] or
+\[subspace\_distance()\].
 
 ## Usage
 
@@ -21,31 +21,31 @@ pool_all(
 
 ## Arguments
 
-- X_list:
+  - X\_list:
+    
+    A list of beat matrices, one per record. Required unless `bases` is
+    supplied.
 
-  A list of beat matrices, one per record. Required unless `bases` is
-  supplied.
+  - bases:
+    
+    Optional list of `bp_basis` objects. When `NULL`, bases are
+    extracted from `X_list`.
 
-- bases:
+  - q:
+    
+    Number of components.
 
-  Optional list of `bp_basis` objects. When `NULL`, bases are extracted
-  from `X_list`.
+  - weights:
+    
+    Optional record weights.
 
-- q:
-
-  Number of components.
-
-- weights:
-
-  Optional record weights.
-
-- residual:
-
-  Use residual imputation for the spectral summaries.
+  - residual:
+    
+    Use residual imputation for the spectral summaries.
 
 ## Value
 
-A list of class `bp_poolall`. Each element is a \\p \times q\\ matrix
+A list of class `bp_poolall`. Each element is a \\(p \\times q\\) matrix
 with orthonormal columns, except the unaligned means, which are
 column-normalised but not orthogonal. The attribute `numbers` gives the
 communication cost of each operator per record.

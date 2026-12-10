@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">beatpool</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,8 +42,12 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="beatpool-development-version">beatpool (development version)<a class="anchor" aria-label="anchor" href="#beatpool-development-version"></a></h2>
-<ul><li><p>The article scripts write the table of held-out errors at k = 3 and k = 10, and the share of the distance between moment pooling and local PCA closed by three shared bases (<code>gap:</code> keys of <code>values.tex</code>).</p></li>
+<h2 class="pkg-version" data-toc-text="0.3.0" id="beatpool-030">beatpool 0.3.0<a class="anchor" aria-label="anchor" href="#beatpool-030"></a></h2>
+<ul><li><p>In the table and figure of bit rates written by the article scripts, local PCA is labelled “Local PCA, basis sent”: there it pays for its basis and is no longer an oracle. No number changes.</p></li>
+<li><p>New <code><a href="../reference/cv_shared.html">cv_shared()</a></code>: the receiver chooses the number of shared bases by leave-one-group-out cross-validation on the transmitted moments alone. Since each normalised beat has unit norm, <code>tr(R_h) = 1</code>, and the error of any basis on a record is known to within the tail <code>1 - sum(values)</code> of its moment.</p></li>
+<li><p><code><a href="../reference/pool_shared.html">pool_shared()</a></code> computes the scores of all records in one matrix product and keeps a record in its group when that group ties for the best, so that no assignment recurs. The fitted bases and groups of the article are unchanged.</p></li>
+<li><p>New article step <code>05_choose_C.R</code> (exploratory): nested evaluation of the choice of the number of shared bases at the receiver.</p></li>
+<li><p>The article scripts write the table of held-out errors at k = 3 and k = 10, and the share of the distance between moment pooling and local PCA closed by three shared bases (<code>gap:</code> keys of <code>values.tex</code>).</p></li>
 <li><p><code><a href="../reference/simulate_beats.html">simulate_beats()</a></code> labels every beat <code>"normal"</code> (with <code>normal = TRUE</code>) in the homogeneous and heterogeneous models, which have a single class; they were <code>NA</code>. The simulated signals are unchanged.</p></li>
 <li><p>Raydonal Ospina is now the sole author and copyright holder; Abel Borges is acknowledged in the README.</p></li>
 <li><p>The package now reproduces every table, figure and number of the accompanying article: the scripts in <code>system.file("article", package =   "beatpool")</code> download the data and run the analysis (see the vignette “Reproducing the article”).</p></li>
@@ -60,8 +64,7 @@
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="beatpool-010">beatpool 0.1.0<a class="anchor" aria-label="anchor" href="#beatpool-010"></a></h2>
-<ul><li>First version: moment pooling, direction pooling, hierarchical pooling, residual imputation, metrics, simulation and a WFDB reader in R.</li>
-</ul></div>
+<ul><li>First version: moment pooling, direction pooling, hierarchical pooling, residual imputation, metrics, simulation and a WFDB reader in R.</li></ul></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

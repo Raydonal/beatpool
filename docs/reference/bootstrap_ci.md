@@ -10,25 +10,25 @@ bootstrap_ci(x, B = 2000L, conf = 0.95, statistic = mean, seed = NULL)
 
 ## Arguments
 
-- x:
+  - x:
+    
+    Numeric vector.
 
-  Numeric vector.
+  - B:
+    
+    Number of bootstrap replicates.
 
-- B:
+  - conf:
+    
+    Confidence level.
 
-  Number of bootstrap replicates.
+  - statistic:
+    
+    Function returning the statistic of interest.
 
-- conf:
-
-  Confidence level.
-
-- statistic:
-
-  Function returning the statistic of interest.
-
-- seed:
-
-  Optional seed.
+  - seed:
+    
+    Optional seed.
 
 ## Value
 

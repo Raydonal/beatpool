@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">beatpool</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,8 +63,7 @@
 
 
 
-
-<div class="row">
+<script src="beatpool_files/accessible-code-block-0.0.1/empty-anchor.js"></script><div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Getting started with beatpool</h1>
             
@@ -75,12 +74,7 @@
 
     
     
-<p><code>beatpool</code> pools patient-specific principal component
-bases of ECG heartbeats without sharing the raw signals. Each site sends
-a small summary, either a <code>p x q</code> basis or a set of leading
-eigenpairs, and the server assembles a common representation. This
-vignette walks through the main functions on simulated data that mimic
-the heterogeneity of real recordings.</p>
+<p><code>beatpool</code> pools patient-specific principal component bases of ECG heartbeats without sharing the raw signals. Each site sends a small summary, either a <code>p x q</code> basis or a set of leading eigenpairs, and the server assembles a common representation. This vignette walks through the main functions on simulated data that mimic the heterogeneity of real recordings.</p>
 <div class="section level2">
 <h2 id="simulating-heterogeneous-records">Simulating heterogeneous records<a class="anchor" aria-label="anchor" href="#simulating-heterogeneous-records"></a>
 </h2>
@@ -95,10 +89,7 @@ the heterogeneity of real recordings.</p>
 <span><span class="co">#&gt;  - attr(*, "record")= chr "sim1"</span></span>
 <span><span class="co">#&gt;  - attr(*, "labels")= chr [1:200] "normal" "normal" "normal" "normal" ...</span></span>
 <span><span class="co">#&gt;  - attr(*, "normal")= logi [1:200] TRUE TRUE TRUE TRUE TRUE TRUE ...</span></span></code></pre></div>
-<p>The records share a common eigenbasis <code>Q0</code> but each one is
-rotated by an orthogonal matrix. The rotation is the source of the
-federation problem: the individual bases are not comparable entry by
-entry.</p>
+<p>The records share a common eigenbasis <code>Q0</code> but each one is rotated by an orthogonal matrix. The rotation is the source of the federation problem: the individual bases are not comparable entry by entry.</p>
 </div>
 <div class="section level2">
 <h2 id="patient-bases">Patient bases<a class="anchor" aria-label="anchor" href="#patient-bases"></a>
@@ -115,16 +106,12 @@ entry.</p>
 <span><span class="co">#&gt; [2,]    0    1    0    0</span></span>
 <span><span class="co">#&gt; [3,]    0    0    1    0</span></span>
 <span><span class="co">#&gt; [4,]    0    0    0    1</span></span></code></pre></div>
-<p><code><a href="../reference/extract_bases.html">extract_bases()</a></code> returns one <code>bp_basis</code> object
-per record. The columns are orthonormal, but their signs, order and
-orientation are arbitrary.</p>
+<p><code><a href="../reference/extract_bases.html">extract_bases()</a></code> returns one <code>bp_basis</code> object per record. The columns are orthonormal, but their signs, order and orientation are arbitrary.</p>
 </div>
 <div class="section level2">
 <h2 id="pooling">Pooling<a class="anchor" aria-label="anchor" href="#pooling"></a>
 </h2>
-<p>Four pooling operators are available. The orthogonal Procrustes mean
-is the default and minimises the average squared Frobenius distance to
-the inputs.</p>
+<p>Four pooling operators are available. The orthogonal Procrustes mean is the default and minimises the average squared Frobenius distance to the inputs.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_proc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pool_bases.html">pool_bases</a></span><span class="op">(</span><span class="va">bases</span>, method <span class="op">=</span> <span class="st">"procrustes"</span><span class="op">)</span></span>
 <span><span class="va">p_bar</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pool_bases.html">pool_bases</a></span><span class="op">(</span><span class="va">bases</span>, method <span class="op">=</span> <span class="st">"bar"</span><span class="op">)</span></span>
@@ -132,13 +119,11 @@ the inputs.</p>
 <span><span class="va">p_proc</span></span>
 <span><span class="co">#&gt; beatpool pooled basis</span></span>
 <span><span class="co">#&gt;   method: procrustes | aligned: TRUE | bases: 8 | components: 10</span></span></code></pre></div>
-<p>Pooling second moments is an alternative that requires no alignment
-at all. The assembled covariance</p>
+<p>Pooling second moments is an alternative that requires no alignment at all. The assembled covariance</p>
 <p><span class="math display">\[
 \hat\Sigma = \sum_h w_h Q_h \Lambda_h Q_h'
 \]</span></p>
-<p>is invariant to any orthogonal transformation of <span class="math inline">\(Q_h\)</span>, because the outer product absorbs
-it.</p>
+<p>is invariant to any orthogonal transformation of <span class="math inline">\(Q_h\)</span>, because the outer product absorbs it.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p_spec</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pool_spectral.html">pool_spectral</a></span><span class="op">(</span><span class="va">bases</span>, q <span class="op">=</span> <span class="fl">10</span>, q_out <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="va">p_cov</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pool_covariance.html">pool_covariance</a></span><span class="op">(</span><span class="va">sim</span><span class="op">$</span><span class="va">X</span>, q <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
@@ -292,10 +277,7 @@ it.</p>
 <div class="section level2">
 <h2 id="comparing-every-operator">Comparing every operator<a class="anchor" aria-label="anchor" href="#comparing-every-operator"></a>
 </h2>
-<p><code><a href="../reference/pool_all.html">pool_all()</a></code> runs the operator families on the same bases
-and records the communication cost of each one. The spectral summary
-transmits <code>q * (p + 1)</code> numbers, the basis operators
-<code>p * q</code>, and the covariance <code>p * (p + 1) / 2</code>.</p>
+<p><code><a href="../reference/pool_all.html">pool_all()</a></code> runs the operator families on the same bases and records the communication cost of each one. The spectral summary transmits <code>q * (p + 1)</code> numbers, the basis operators <code>p * q</code>, and the covariance <code>p * (p + 1) / 2</code>.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">all</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pool_all.html">pool_all</a></span><span class="op">(</span><span class="va">sim</span><span class="op">$</span><span class="va">X</span>, q <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">all</span>, <span class="st">"numbers"</span><span class="op">)</span></span>
@@ -333,8 +315,7 @@ transmits <code>q * (p + 1)</code> numbers, the basis operators
 <span>        xlab <span class="op">=</span> <span class="st">"components"</span>, ylab <span class="op">=</span> <span class="st">"relative reconstruction error"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"topright"</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">err</span><span class="op">)</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, lty <span class="op">=</span> <span class="fl">1</span>, bty <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="beatpool_files/figure-html/reconstruction-1.png" class="r-plt" alt="" width="672"></p>
-<p>The local basis is an oracle: it is fitted on the same recording. The
-pooled bases should approach it as the number of records grows.</p>
+<p>The local basis is an oracle: it is fitted on the same recording. The pooled bases should approach it as the number of records grows.</p>
 </div>
 <div class="section level2">
 <h2 id="downstream-clustering">Downstream clustering<a class="anchor" aria-label="anchor" href="#downstream-clustering"></a>
@@ -352,11 +333,7 @@ pooled bases should approach it as the number of records grows.</p>
 <div class="section level2">
 <h2 id="rate-and-distortion">Rate and distortion<a class="anchor" aria-label="anchor" href="#rate-and-distortion"></a>
 </h2>
-<p>The pooled operator is meant to be transmitted, so the basis is only
-useful if its coefficients can be stored in few bits.
-<code><a href="../reference/rate_distortion.html">rate_distortion()</a></code> quantises each coefficient with a uniform
-scalar quantiser, entropy-codes the integer levels and charges the basis
-and the mean once per record, amortised over its beats.</p>
+<p>The pooled operator is meant to be transmitted, so the basis is only useful if its coefficients can be stored in few bits. <code><a href="../reference/rate_distortion.html">rate_distortion()</a></code> quantises each coefficient with a uniform scalar quantiser, entropy-codes the integer levels and charges the basis and the mean once per record, amortised over its beats.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rate_distortion.html">rate_distortion</a></span><span class="op">(</span><span class="va">X_new</span>, <span class="va">p_spec</span><span class="op">$</span><span class="cn">T</span>, k <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>                      steps <span class="op">=</span> <span class="fl">2</span><span class="op">^</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="op">-</span><span class="fl">6</span>, by <span class="op">=</span> <span class="op">-</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
@@ -372,17 +349,12 @@ and the mean once per record, amortised over its beats.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">rd</span><span class="op">$</span><span class="va">rate</span>, <span class="va">rd</span><span class="op">$</span><span class="va">distortion</span>, type <span class="op">=</span> <span class="st">"b"</span>, pch <span class="op">=</span> <span class="fl">19</span>,</span>
 <span>     xlab <span class="op">=</span> <span class="st">"bits per beat"</span>, ylab <span class="op">=</span> <span class="st">"mean relative error (%)"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="beatpool_files/figure-html/ratedistortion-1.png" class="r-plt" alt="" width="672"></p>
-<p>The compression ratio is taken against the raw signal at 11 bits per
-sample. Pass <code>transmit_basis = FALSE</code> for a fixed transform
-such as the DCT, which the decoder already knows, and
-<code>n_amortize</code> to change the number of beats over which the
-basis is amortised.</p>
+<p>The compression ratio is taken against the raw signal at 11 bits per sample. Pass <code>transmit_basis = FALSE</code> for a fixed transform such as the DCT, which the decoder already knows, and <code>n_amortize</code> to change the number of beats over which the basis is amortised.</p>
 </div>
 <div class="section level2">
 <h2 id="reading-wfdb-files">Reading WFDB files<a class="anchor" aria-label="anchor" href="#reading-wfdb-files"></a>
 </h2>
-<p>The package contains a pure-R reader for MIT-BIH style records, so
-the whole pipeline can run without external WFDB software.</p>
+<p>The package contains a pure-R reader for MIT-BIH style records, so the whole pipeline can run without external WFDB software.</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/read_wfdb.html">read_wfdb</a></span><span class="op">(</span><span class="st">"100"</span>, dir <span class="op">=</span> <span class="st">"data/mitdb"</span><span class="op">)</span></span>
 <span><span class="va">ann</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/read_annotations.html">read_annotations</a></span><span class="op">(</span><span class="st">"data/mitdb/atr/100.atr"</span><span class="op">)</span></span>
@@ -392,8 +364,7 @@ the whole pipeline can run without external WFDB software.</p>
 <div class="section level2">
 <h2 id="stability">Stability<a class="anchor" aria-label="anchor" href="#stability"></a>
 </h2>
-<p>Jackknife stability measures how much the pooled basis changes when
-one recording is removed.</p>
+<p>Jackknife stability measures how much the pooled basis changes when one recording is removed.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">loo</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/leave_one_out_pool.html">leave_one_out_pool</a></span><span class="op">(</span><span class="va">bases</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/jackknife_stability.html">jackknife_stability</a></span><span class="op">(</span><span class="va">loo</span><span class="op">)</span></span>
@@ -410,11 +381,7 @@ one recording is removed.</p>
 <div class="section level2">
 <h2 id="several-shared-bases">Several shared bases<a class="anchor" aria-label="anchor" href="#several-shared-bases"></a>
 </h2>
-<p>When records differ, a single basis leaves structure unused. Each
-record can transmit the eigenpairs of its energy-normalised moment, and
-the receiver can group them into a few shared bases without asking the
-records for anything else. A record then compresses with the basis of
-lowest error and sends its index.</p>
+<p>When records differ, a single basis leaves structure unused. Each record can transmit the eigenpairs of its energy-normalised moment, and the receiver can group them into a few shared bases without asking the records for anything else. A record then compresses with the basis of lowest error and sends its index.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/simulate_beats.html">simulate_beats</a></span><span class="op">(</span>H <span class="op">=</span> <span class="fl">12</span>, n <span class="op">=</span> <span class="fl">100</span>, p <span class="op">=</span> <span class="fl">30</span>, q <span class="op">=</span> <span class="fl">3</span>, epsilon <span class="op">=</span> <span class="fl">0.5</span>, seed <span class="op">=</span> <span class="fl">7</span><span class="op">)</span></span>
 <span><span class="va">moments</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">sim</span><span class="op">$</span><span class="va">X</span>, <span class="va">energy_moment</span>, q <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span>

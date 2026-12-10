@@ -10,13 +10,13 @@ ari(x, y)
 
 ## Arguments
 
-- x:
+  - x:
+    
+    Cluster labels.
 
-  Cluster labels.
-
-- y:
-
-  True labels.
+  - y:
+    
+    True labels.
 
 ## Value
 

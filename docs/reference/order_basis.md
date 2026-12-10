@@ -10,21 +10,21 @@ order_basis(T, X_list, weights = NULL, fix_sign = TRUE)
 
 ## Arguments
 
-- T:
+  - T:
+    
+    A basis matrix.
 
-  A basis matrix.
+  - X\_list:
+    
+    A list of beat matrices.
 
-- X_list:
+  - weights:
+    
+    Optional record weights.
 
-  A list of beat matrices.
-
-- weights:
-
-  Optional record weights.
-
-- fix_sign:
-
-  Apply \[sign_fix()\] after reordering.
+  - fix\_sign:
+    
+    Apply \[sign\_fix()\] after reordering.
 
 ## Value
 

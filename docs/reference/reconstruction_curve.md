@@ -10,21 +10,21 @@ reconstruction_curve(X, T, k = seq_len(ncol(T)), center = TRUE)
 
 ## Arguments
 
-- X:
+  - X:
+    
+    A beat matrix.
 
-  A beat matrix.
+  - T:
+    
+    A basis matrix.
 
-- T:
+  - k:
+    
+    Integer vector of numbers of components.
 
-  A basis matrix.
-
-- k:
-
-  Integer vector of numbers of components.
-
-- center:
-
-  Center before projecting.
+  - center:
+    
+    Center before projecting.
 
 ## Value
 

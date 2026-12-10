@@ -11,9 +11,9 @@ sign_fix(T)
 
 ## Arguments
 
-- T:
-
-  A matrix with orthonormal (or arbitrary) columns.
+  - T:
+    
+    A matrix with orthonormal (or arbitrary) columns.
 
 ## Value
 

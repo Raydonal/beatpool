@@ -12,7 +12,8 @@ source(system.file("article", "run_all.R", package = "beatpool"))
 | Step | Script | Output in `BP_OUT` |
 |---|---|---|
 | 1 | `01_data.R` | downloads the MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia and St Petersburg INCART databases from PhysioNet, the 49 industry portfolios of the Kenneth R. French data library and the FRED recession indicator; writes `beats_*.rds` and `corpora.csv` |
-| 2 | `02_heldout.R` | held-out errors, rate--distortion grid, basis choice and the normal-versus-ventricular task (`<corpus>_*.csv`) |
+| 2 | `02_heldout.R` | held-out errors, rate-distortion grid, basis choice and the normal-versus-ventricular task (`<corpus>_*.csv`) |
+| 2b | `05_choose_C.R` | exploratory: number of shared bases chosen at the receiver by `cv_shared()` within each held-out fold (`<corpus>_cvheld.csv`, `_cvfold.csv`, `_cvall.csv`); about an hour with 4 cores |
 | 3 | `03_summary.R` | paired bootstrap intervals (`rules.csv`), means, rates, LaTeX tables and `values.tex` |
 | 4 | `04_figures.R` | the figures of the article (PDF) |
 

@@ -12,13 +12,13 @@ select_shared(fit, X)
 
 ## Arguments
 
-- fit:
+  - fit:
+    
+    A `bp_shared` object.
 
-  A `bp_shared` object.
-
-- X:
-
-  A beat matrix.
+  - X:
+    
+    A beat matrix.
 
 ## Value
 

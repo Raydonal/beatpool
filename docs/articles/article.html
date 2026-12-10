@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">beatpool</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,8 +63,7 @@
 
 
 
-
-<div class="row">
+<script src="article_files/accessible-code-block-0.0.1/empty-anchor.js"></script><div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Reproducing the article</h1>
             
@@ -75,9 +74,7 @@
 
     
     
-<p>The package ships the scripts that reproduce every table, figure and
-number of the accompanying article. They download the public data, so
-they are not run when the vignette is built.</p>
+<p>The package ships the scripts that reproduce every table, figure and number of the accompanying article. They download the public data, so they are not run when the vignette is built.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Sys.setenv.html" class="external-link">Sys.setenv</a></span><span class="op">(</span>BP_DATA <span class="op">=</span> <span class="st">"data"</span>, BP_OUT <span class="op">=</span> <span class="st">"article-output"</span>, BP_CORES <span class="op">=</span> <span class="st">"4"</span>,</span>
 <span>           OPENBLAS_NUM_THREADS <span class="op">=</span> <span class="st">"1"</span><span class="op">)</span></span>
@@ -87,31 +84,17 @@ they are not run when the vignette is built.</p>
 </h2>
 <ol style="list-style-type: decimal">
 <li>
-<code>01_data.R</code> calls <code><a href="../reference/download_physionet.html">download_physionet()</a></code> for
-the MIT-BIH Arrhythmia Database, the MIT-BIH Supraventricular Arrhythmia
-Database and the St Petersburg INCART database, and
-<code><a href="../reference/read_database.html">read_database()</a></code> to segment the first signal (lead II in
-INCART) into windows of 61, 31 and 43 samples around the annotated R
-peaks. It also downloads the 49 industry portfolios of the French data
-library and standardizes them within each year.</li>
+<code>01_data.R</code> calls <code><a href="../reference/download_physionet.html">download_physionet()</a></code> for the MIT-BIH Arrhythmia Database, the MIT-BIH Supraventricular Arrhythmia Database and the St Petersburg INCART database, and <code><a href="../reference/read_database.html">read_database()</a></code> to segment the first signal (lead II in INCART) into windows of 61, 31 and 43 samples around the annotated R peaks. It also downloads the 49 industry portfolios of the French data library and standardizes them within each year.</li>
 <li>
-<code>02_heldout.R</code> leaves out one record at a time, or one
-patient in INCART, and estimates every operator from the others:
-<code><a href="../reference/pool_spectral.html">pool_spectral()</a></code>, <code><a href="../reference/pool_covariance.html">pool_covariance()</a></code>,
-<code><a href="../reference/pool_bases.html">pool_bases()</a></code>, <code><a href="../reference/hierarchical_pool.html">hierarchical_pool()</a></code>,
-<code><a href="../reference/energy_moment.html">energy_moment()</a></code> with <code><a href="../reference/pool_shared.html">pool_shared()</a></code>, and
-<code><a href="../reference/dct_basis.html">dct_basis()</a></code>. It records the mean per-beat error, the ratio
-of traces, the rate of <code><a href="../reference/rate_distortion.html">rate_distortion()</a></code> and the separation
-of normal and ventricular beats.</li>
+<code>02_heldout.R</code> leaves out one record at a time, or one patient in INCART, and estimates every operator from the others: <code><a href="../reference/pool_spectral.html">pool_spectral()</a></code>, <code><a href="../reference/pool_covariance.html">pool_covariance()</a></code>, <code><a href="../reference/pool_bases.html">pool_bases()</a></code>, <code><a href="../reference/hierarchical_pool.html">hierarchical_pool()</a></code>, <code><a href="../reference/energy_moment.html">energy_moment()</a></code> with <code><a href="../reference/pool_shared.html">pool_shared()</a></code>, and <code><a href="../reference/dct_basis.html">dct_basis()</a></code>. It records the mean per-beat error, the ratio of traces, the rate of <code><a href="../reference/rate_distortion.html">rate_distortion()</a></code> and the separation of normal and ventricular beats.</li>
 <li>
-<code>03_summary.R</code> computes paired bootstrap intervals over
-records or patients and writes the tables and
-<code>values.tex</code>.</li>
+<code>05_choose_C.R</code> (exploratory, run before the summary) lets the receiver choose the number of shared bases with <code><a href="../reference/cv_shared.html">cv_shared()</a></code>, inside each held-out fold, and records the held-out error of that choice.</li>
+<li>
+<code>03_summary.R</code> computes paired bootstrap intervals over records or patients and writes the tables and <code>values.tex</code>.</li>
 <li>
 <code>04_figures.R</code> draws the figures.</li>
 </ol>
-<p>The scripts live in
-<code>system.file("article", package = "beatpool")</code>.</p>
+<p>The scripts live in <code>system.file("article", package = "beatpool")</code>.</p>
 </div>
   </main>
 </div>

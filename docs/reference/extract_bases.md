@@ -10,17 +10,17 @@ extract_bases(X_list, q = 10L, ...)
 
 ## Arguments
 
-- X_list:
+  - X\_list:
+    
+    A list of beat matrices, one per record.
 
-  A list of beat matrices, one per record.
+  - q:
+    
+    Number of components to keep.
 
-- q:
-
-  Number of components to keep.
-
-- ...:
-
-  Passed to \[pca_basis()\].
+  - ...:
+    
+    Passed to \[pca\_basis()\].
 
 ## Value
 

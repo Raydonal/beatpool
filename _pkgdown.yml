@@ -42,6 +42,7 @@ reference:
       - pool_energy
       - pool_shared
       - select_shared
+      - cv_shared
       - attention_weights
       - pool_attention
       - select_tau

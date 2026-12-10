@@ -167,6 +167,54 @@ mk <- function(t, m, k) means$beat[means$corpus == t & means$method == m & means
 for (t in tags) for (k in c(3L, 10L))
   put(sprintf("gap:%s:multi3:%d", t, k),
       pct((mk(t, "spec", k) - mk(t, "multi3", k)) / (mk(t, "spec", k) - mk(t, "local", k))))
+## share of the energy of the standardized windows held by the deviations from
+## the record mean, on which E_h and D are measured; mean over groups
+for (t in c("mitbih", "svdb", "incart")) {
+  X <- readRDS(out(sprintf("beats_%s.rds", t)))
+  sh <- vapply(X, function(x) {
+    xc <- sweep(x, 2L, colMeans(x), "-")
+    sum(xc^2) / sum(x^2)
+  }, numeric(1))
+  put(paste0("devshare:", t), pct(mean(tapply(sh, groups[[t]][names(X)], mean))))
+}
+
+## Step 5 (exploratory): number of shared bases chosen at the receiver.
+if (all(file.exists(out(sprintf("%s_cvheld.csv", tags))))) {
+  cvrows <- list()
+  for (t in tags) {
+    cvh <- rd(t, "cvheld")
+    fold <- read.csv(out(sprintf("%s_cvfold.csv", t)))
+    all <- read.csv(out(sprintf("%s_cvall.csv", t)))
+    h <- rd(t, "heldout")
+    for (k in c(3L, 10L)) {
+      ch <- unique(fold[fold$k == k, c("fold", "chosen")])$chosen
+      tb <- sort(table(ch), decreasing = TRUE)
+      put(sprintf("cvall:%s:%d", t, k), as.character(all$chosen[all$k == k][1]))
+      put(sprintf("cvmode:%s:%d", t, k), names(tb)[1])
+      put(sprintf("cvmodeshare:%s:%d", t, k), pct(tb[[1]] / length(ch)))
+      put(sprintf("cvrange:%s:%d", t, k), if (min(ch) == max(ch)) as.character(min(ch))
+          else sprintf("%d to %d", min(ch), max(ch)))
+      a <- cvh[cvh$k == k & cvh$method == "cvC", c("record", "beat")]
+      ## held-out mean error of each C, over groups, and the best C in hindsight
+      mC <- vapply(1:6, function(C) {
+        d <- cvh[cvh$k == k & cvh$method == paste0("multi", C), ]
+        mean(tapply(d$beat, groups[[t]][d$record], mean))
+      }, numeric(1))
+      put(sprintf("bestC:%s:%d", t, k), as.character(which.min(mC)))
+      put(sprintf("m:%s:cvC:%d", t, k), sprintf("$%.3f$",
+          mean(tapply(a$beat, groups[[t]][a$record], mean))))
+      for (b in c("spec", "multi3", "enorm")) {
+        w <- wide(h[h$k == k, ], "beat")
+        z <- merge(a, w[, c("record", b)], by = "record")
+        x <- paired(z$beat, z[[b]], groups[[t]][z$record])
+        r <- data.frame(delta = x[["delta"]], lo = x[["lo"]], hi = x[["hi"]])
+        put(sprintf("d:%s:cvC:%s:%d:beat", t, b, k), ci(r))
+        cvrows[[length(cvrows) + 1L]] <- data.frame(corpus = t, k = k, a = "cvC", b = b, r)
+      }
+    }
+  }
+  write.csv(do.call(rbind, cvrows), out("rules_cvC.csv"), row.names = FALSE)
+}
 writeLines(sprintf("\\bpval{%s}{%s}", names(val), val), out("values.tex"))
 
 ## LaTeX tables
@@ -200,8 +248,9 @@ body <- vapply(diff_rows, function(z) row(z[[1]], rl(z[[2]], z[[3]], z[[4]], z[[
 writeLines(c("\\begin{tabular}{lcccc}", "\\toprule", " & MIT-BIH & SVDB & INCART & Finance \\\\",
              "\\midrule", body, "\\bottomrule", "\\end{tabular}"), out("tab_differences.tex"))
 
+# In the rates local PCA pays for its basis, so it is no longer an oracle.
 rl2 <- c(multi3 = "Three shared bases", enorm = "Energy-normalized pooling", spec = "Moment pooling",
-         dct = "DCT-II", local = "Local PCA (oracle)")
+         dct = "DCT-II", local = "Local PCA, basis sent")
 fb <- function(x) ifelse(is.na(x), "--", sprintf("%.1f", x))
 body <- character()
 for (t in c("mitbih", "svdb", "incart")) {

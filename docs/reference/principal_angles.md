@@ -10,13 +10,13 @@ principal_angles(T1, T2)
 
 ## Arguments
 
-- T1:
+  - T1:
+    
+    A matrix whose columns span the first subspace.
 
-  A matrix whose columns span the first subspace.
-
-- T2:
-
-  A matrix whose columns span the second subspace.
+  - T2:
+    
+    A matrix whose columns span the second subspace.
 
 ## Value
 

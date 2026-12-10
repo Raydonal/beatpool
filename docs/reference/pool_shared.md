@@ -14,29 +14,29 @@ pool_shared(moments, k, C = 3L, starts = 10L, iters = 50L, seed = NULL)
 
 ## Arguments
 
-- moments:
+  - moments:
+    
+    A list of `bp_moment` objects.
 
-  A list of `bp_moment` objects.
+  - k:
+    
+    Dimension of each basis.
 
-- k:
+  - C:
+    
+    Number of shared bases.
 
-  Dimension of each basis.
+  - starts:
+    
+    Number of random initial assignments.
 
-- C:
+  - iters:
+    
+    Maximum number of alternations per start.
 
-  Number of shared bases.
-
-- starts:
-
-  Number of random initial assignments.
-
-- iters:
-
-  Maximum number of alternations per start.
-
-- seed:
-
-  Optional seed. The random state of the session is restored.
+  - seed:
+    
+    Optional seed. The random state of the session is restored.
 
 ## Value
 
