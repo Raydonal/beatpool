@@ -28,8 +28,9 @@ test_that("one shared basis is the pooled energy basis", {
   sim <- simulate_beats(H = 6, n = 60, p = 16, q = 3, seed = 54)
   m <- lapply(sim$X, energy_moment, q = 5)
   fit <- pool_shared(m, k = 3, C = 1, starts = 1)
+  # the distance takes a square root, so rounding of order 1e-16 becomes 1e-8
   expect_equal(subspace_distance(fit$T[[1]], pool_energy(m, q_out = 3)$T), 0,
-               tolerance = 1e-8)
+               tolerance = 1e-6)
 })
 
 test_that("the objective does not fall with more bases", {

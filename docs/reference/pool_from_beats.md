@@ -18,33 +18,33 @@ pool_from_beats(
 
 ## Arguments
 
-  - X\_list:
-    
-    A list of beat matrices.
+- X_list:
 
-  - q:
-    
-    Number of components.
+  A list of beat matrices.
 
-  - method:
-    
-    Pooling method.
+- q:
 
-  - align:
-    
-    Align before pooling.
+  Number of components.
 
-  - iterations:
-    
-    Number of GPA iterations.
+- method:
 
-  - weights:
-    
-    Optional record weights.
+  Pooling method.
 
-  - ...:
-    
-    Passed to \[pool\_bases()\].
+- align:
+
+  Align before pooling.
+
+- iterations:
+
+  Number of GPA iterations.
+
+- weights:
+
+  Optional record weights.
+
+- ...:
+
+  Passed to \[pool_bases()\].
 
 ## Value
 

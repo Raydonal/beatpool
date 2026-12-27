@@ -10,13 +10,13 @@ plot_clustering(df, metric = "Adjusted Rand index")
 
 ## Arguments
 
-  - df:
-    
-    A data frame with columns `k`, `value`, `method` and optionally `K`.
+- df:
 
-  - metric:
-    
-    Label for the vertical axis.
+  A data frame with columns `k`, `value`, `method` and optionally `K`.
+
+- metric:
+
+  Label for the vertical axis.
 
 ## Value
 

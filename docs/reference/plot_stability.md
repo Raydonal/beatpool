@@ -10,13 +10,13 @@ plot_stability(df, type = c("relative", "subspace"))
 
 ## Arguments
 
-  - df:
-    
-    A data frame returned by \[jackknife\_stability()\].
+- df:
 
-  - type:
-    
-    Which distance to plot: `"relative"` or `"subspace"`.
+  A data frame returned by \[jackknife_stability()\].
+
+- type:
+
+  Which distance to plot: `"relative"` or `"subspace"`.
 
 ## Value
 

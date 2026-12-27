@@ -10,17 +10,17 @@ basis_variance(T, X_list, weights = NULL)
 
 ## Arguments
 
-  - T:
-    
-    A basis matrix.
+- T:
 
-  - X\_list:
-    
-    A list of beat matrices used to score the columns.
+  A basis matrix.
 
-  - weights:
-    
-    Optional record weights.
+- X_list:
+
+  A list of beat matrices used to score the columns.
+
+- weights:
+
+  Optional record weights.
 
 ## Value
 

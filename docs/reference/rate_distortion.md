@@ -26,50 +26,49 @@ rate_distortion(
 
 ## Arguments
 
-  - X:
-    
-    A beat matrix, one beat per row.
+- X:
 
-  - T:
-    
-    A basis matrix.
+  A beat matrix, one beat per row.
 
-  - k:
-    
-    Number of components.
+- T:
 
-  - steps:
-    
-    Multipliers of the coefficient standard deviation; a larger
-    multiplier gives a coarser quantiser, a lower rate and a larger
-    distortion.
+  A basis matrix.
 
-  - center:
-    
-    Center before projecting.
+- k:
 
-  - sample\_bits:
-    
-    Bits per raw sample in the reference codec, used only for the
-    compression ratio.
+  Number of components.
 
-  - basis\_bits:
-    
-    Bits per entry of the transmitted basis.
+- steps:
 
-  - mean\_bits:
-    
-    Bits per entry of the transmitted mean.
+  Multipliers of the coefficient standard deviation; a larger multiplier
+  gives a coarser quantiser, a lower rate and a larger distortion.
 
-  - n\_amortize:
-    
-    Number of beats over which the basis and the mean are amortised;
-    defaults to the number of beats in `X`.
+- center:
 
-  - transmit\_basis:
-    
-    Whether the basis is transmitted. Fixed transforms such as the DCT
-    are known to the decoder and cost nothing.
+  Center before projecting.
+
+- sample_bits:
+
+  Bits per raw sample in the reference codec, used only for the
+  compression ratio.
+
+- basis_bits:
+
+  Bits per entry of the transmitted basis.
+
+- mean_bits:
+
+  Bits per entry of the transmitted mean.
+
+- n_amortize:
+
+  Number of beats over which the basis and the mean are amortised;
+  defaults to the number of beats in `X`.
+
+- transmit_basis:
+
+  Whether the basis is transmitted. Fixed transforms such as the DCT are
+  known to the decoder and cost nothing.
 
 ## Value
 

@@ -14,27 +14,27 @@ stream_attention(X, moments, k, block = 50L, args = list(tau = Inf))
 
 ## Arguments
 
-  - X:
-    
-    A beat matrix, in time order.
+- X:
 
-  - moments:
-    
-    A list of `bp_moment` objects.
+  A beat matrix, in time order.
 
-  - k:
-    
-    Dimension of the bases.
+- moments:
 
-  - block:
-    
-    Number of beats per block.
+  A list of `bp_moment` objects.
 
-  - args:
-    
-    Arguments of \[pool\_attention()\] other than the query, the moments
-    and `k`, as a list, or a function of the number of earlier beats
-    returning such a list.
+- k:
+
+  Dimension of the bases.
+
+- block:
+
+  Number of beats per block.
+
+- args:
+
+  Arguments of \[pool_attention()\] other than the query, the moments
+  and `k`, as a list, or a function of the number of earlier beats
+  returning such a list.
 
 ## Value
 

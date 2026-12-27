@@ -20,41 +20,41 @@ cluster_beats(
 
 ## Arguments
 
-  - X:
-    
-    A beat matrix.
+- X:
 
-  - T:
-    
-    A basis matrix.
+  A beat matrix.
 
-  - k:
-    
-    Number of leading components used as features.
+- T:
 
-  - K:
-    
-    Number of clusters.
+  A basis matrix.
 
-  - truth:
-    
-    Optional true labels used to compute quality metrics.
+- k:
 
-  - center:
-    
-    Center before projecting.
+  Number of leading components used as features.
 
-  - nstart:
-    
-    Number of random starts.
+- K:
 
-  - iter.max:
-    
-    Maximum number of k-means iterations.
+  Number of clusters.
 
-  - seed:
-    
-    Optional seed.
+- truth:
+
+  Optional true labels used to compute quality metrics.
+
+- center:
+
+  Center before projecting.
+
+- nstart:
+
+  Number of random starts.
+
+- iter.max:
+
+  Maximum number of k-means iterations.
+
+- seed:
+
+  Optional seed.
 
 ## Value
 

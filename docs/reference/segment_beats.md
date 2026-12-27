@@ -25,45 +25,45 @@ segment_beats(
 
 ## Arguments
 
-  - x:
-    
-    Numeric ECG signal.
+- x:
 
-  - peaks:
-    
-    Integer vector of R-peak positions (1-based).
+  Numeric ECG signal.
 
-  - labels:
-    
-    Optional beat labels, one per peak.
+- peaks:
 
-  - normal:
-    
-    Optional logical vector, one per peak.
+  Integer vector of R-peak positions (1-based).
 
-  - record:
-    
-    Record identifier stored in the result.
+- labels:
 
-  - fs:
-    
-    Sampling frequency in Hz.
+  Optional beat labels, one per peak.
 
-  - wsize:
-    
-    Half-window size. The window length is `2 * wsize + 1`.
+- normal:
 
-  - normalize:
-    
-    One of `"segment"` (default), `"qrs"` or `"none"`.
+  Optional logical vector, one per peak.
 
-  - drop\_edges:
-    
-    Drop beats whose window falls outside the signal.
+- record:
 
-  - drop\_first\_last:
-    
-    Drop the first and last annotated beats.
+  Record identifier stored in the result.
+
+- fs:
+
+  Sampling frequency in Hz.
+
+- wsize:
+
+  Half-window size. The window length is `2 * wsize + 1`.
+
+- normalize:
+
+  One of `"segment"` (default), `"qrs"` or `"none"`.
+
+- drop_edges:
+
+  Drop beats whose window falls outside the signal.
+
+- drop_first_last:
+
+  Drop the first and last annotated beats.
 
 ## Value
 

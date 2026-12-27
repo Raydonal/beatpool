@@ -10,13 +10,13 @@ plot_basis(T, k = min(3L, ncol(T)))
 
 ## Arguments
 
-  - T:
-    
-    A basis matrix.
+- T:
 
-  - k:
-    
-    Number of components to plot.
+  A basis matrix.
+
+- k:
+
+  Number of components to plot.
 
 ## Value
 

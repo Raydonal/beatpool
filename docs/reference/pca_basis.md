@@ -10,25 +10,25 @@ pca_basis(X, q = 10L, center = TRUE, fix_sign = TRUE, scores = FALSE)
 
 ## Arguments
 
-  - X:
-    
-    A numeric matrix with beats in rows and time samples in columns.
+- X:
 
-  - q:
-    
-    Number of components to keep.
+  A numeric matrix with beats in rows and time samples in columns.
 
-  - center:
-    
-    Center each time sample before the decomposition.
+- q:
 
-  - fix\_sign:
-    
-    Apply \[sign\_fix()\] to the returned basis.
+  Number of components to keep.
 
-  - scores:
-    
-    Return the projected scores as well.
+- center:
+
+  Center each time sample before the decomposition.
+
+- fix_sign:
+
+  Apply \[sign_fix()\] to the returned basis.
+
+- scores:
+
+  Return the projected scores as well.
 
 ## Value
 

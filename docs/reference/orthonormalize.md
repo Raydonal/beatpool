@@ -13,17 +13,17 @@ orthonormalize(T, k = ncol(T), fix_sign = TRUE)
 
 ## Arguments
 
-  - T:
-    
-    A basis matrix.
+- T:
 
-  - k:
-    
-    Number of leading columns to use.
+  A basis matrix.
 
-  - fix\_sign:
-    
-    Apply \[sign\_fix()\] to the result.
+- k:
+
+  Number of leading columns to use.
+
+- fix_sign:
+
+  Apply \[sign_fix()\] to the result.
 
 ## Value
 

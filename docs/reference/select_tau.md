@@ -1,6 +1,6 @@
 # Choose the attention temperature from transmitted moments
 
-A shortcut for \[select\_attention()\] over temperatures alone.
+A shortcut for \[select_attention()\] over temperatures alone.
 
 ## Usage
 
@@ -16,26 +16,26 @@ select_tau(
 
 ## Arguments
 
-  - moments:
-    
-    A list of `bp_moment` objects.
+- moments:
 
-  - k:
-    
-    Dimension of the keys.
+  A list of `bp_moment` objects.
 
-  - taus:
-    
-    Candidate temperatures, `Inf` included by default.
+- k:
 
-  - exclude:
-    
-    Optional list giving, for each record, the indices of the records it
-    must not attend to, such as other records of the same patient.
+  Dimension of the keys.
 
-  - queries:
-    
-    Optional list of query matrices, one per record.
+- taus:
+
+  Candidate temperatures, `Inf` included by default.
+
+- exclude:
+
+  Optional list giving, for each record, the indices of the records it
+  must not attend to, such as other records of the same patient.
+
+- queries:
+
+  Optional list of query matrices, one per record.
 
 ## Value
 

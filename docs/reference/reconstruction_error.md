@@ -11,25 +11,25 @@ reconstruction_error(X, T, k = ncol(T), center = TRUE, per_beat = FALSE)
 
 ## Arguments
 
-  - X:
-    
-    A beat matrix.
+- X:
 
-  - T:
-    
-    A basis matrix.
+  A beat matrix.
 
-  - k:
-    
-    Number of leading components.
+- T:
 
-  - center:
-    
-    Center each column of `X` before projecting.
+  A basis matrix.
 
-  - per\_beat:
-    
-    Return one value per beat instead of the average.
+- k:
+
+  Number of leading components.
+
+- center:
+
+  Center each column of `X` before projecting.
+
+- per_beat:
+
+  Return one value per beat instead of the average.
 
 ## Value
 

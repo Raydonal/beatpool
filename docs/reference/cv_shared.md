@@ -2,13 +2,13 @@
 
 Leave-one-group-out cross-validation of the number of shared bases from
 the transmitted moments alone. Each normalised beat has unit norm, so
-\\(tr(R\_h) = 1\\) and, for any basis \\(B\\), \\(1 - tr(B^T M\_h B) -
-\\rho\_h \\le E\_h(B) \\le 1 - tr(B^T M\_h B)\\), where \\(\\rho\_h = 1
-- tr(\\Gamma\_h)\\) is the tail the receiver can compute. The function
-leaves out each group of records in turn, fits `C` bases on the others,
-gives each left-out record the basis that retains most of its moment and
-averages the upper bound \\(1 - tr(B^T M\_h B)\\), first within groups
-and then over groups. No beat leaves its record.
+\\tr(R_h) = 1\\ and, for any basis \\B\\, \\1 - tr(B^T M_h B) - \rho_h
+\le E_h(B) \le 1 - tr(B^T M_h B)\\, where \\\rho_h = 1 - tr(\Gamma_h)\\
+is the tail the receiver can compute. The function leaves out each group
+of records in turn, fits `C` bases on the others, gives each left-out
+record the basis that retains most of its moment and averages the upper
+bound \\1 - tr(B^T M_h B)\\, first within groups and then over groups.
+No beat leaves its record.
 
 ## Usage
 
@@ -27,36 +27,36 @@ cv_shared(
 
 ## Arguments
 
-  - moments:
-    
-    A list of `bp_moment` objects.
+- moments:
 
-  - k:
-    
-    Dimension of each basis.
+  A list of `bp_moment` objects.
 
-  - C:
-    
-    Candidate numbers of shared bases. `C = 1` is energy-normalised
-    pooling.
+- k:
 
-  - groups:
-    
-    Optional grouping of the records (for example patients); one group
-    is left out at a time. Defaults to one group per record.
+  Dimension of each basis.
 
-  - starts, iters:
-    
-    Passed to the fitting algorithm of \[pool\_shared()\].
+- C:
 
-  - margin:
-    
-    The choice is the smallest `C` whose cross-validated error is within
-    `margin` of the lowest.
+  Candidate numbers of shared bases. `C = 1` is energy-normalised
+  pooling.
 
-  - seed:
-    
-    Optional seed. The random state of the session is restored.
+- groups:
+
+  Optional grouping of the records (for example patients); one group is
+  left out at a time. Defaults to one group per record.
+
+- starts, iters:
+
+  Passed to the fitting algorithm of \[pool_shared()\].
+
+- margin:
+
+  The choice is the smallest `C` whose cross-validated error is within
+  `margin` of the lowest.
+
+- seed:
+
+  Optional seed. The random state of the session is restored.
 
 ## Value
 

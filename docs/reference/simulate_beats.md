@@ -26,58 +26,58 @@ simulate_beats(
 
 ## Arguments
 
-  - H:
-    
-    Number of records.
+- H:
 
-  - n:
-    
-    Number of beats per record (a scalar or a vector of length `H`).
+  Number of records.
 
-  - p:
-    
-    Number of time samples.
+- n:
 
-  - q:
-    
-    Number of signal components.
+  Number of beats per record (a scalar or a vector of length `H`).
 
-  - model:
-    
-    `"homogeneous"`, `"heterogeneous"` or `"mixture"`.
+- p:
 
-  - epsilon:
-    
-    Strength of the record-specific rotations.
+  Number of time samples.
 
-  - mu:
-    
-    Separation between the two class means in the mixture model.
+- q:
 
-  - pi:
-    
-    Probability of the first class in the mixture model.
+  Number of signal components.
 
-  - sigma:
-    
-    Standard deviation of isotropic noise.
+- model:
 
-  - spectrum:
-    
-    Optional vector of eigenvalues (length `q`).
+  `"homogeneous"`, `"heterogeneous"` or `"mixture"`.
 
-  - basis:
-    
-    Optional common `p x q` eigenbasis.
+- epsilon:
 
-  - lambda\_sd:
-    
-    Standard deviation of log-normal record-specific eigenvalue
-    perturbations.
+  Strength of the record-specific rotations.
 
-  - seed:
-    
-    Optional seed.
+- mu:
+
+  Separation between the two class means in the mixture model.
+
+- pi:
+
+  Probability of the first class in the mixture model.
+
+- sigma:
+
+  Standard deviation of isotropic noise.
+
+- spectrum:
+
+  Optional vector of eigenvalues (length `q`).
+
+- basis:
+
+  Optional common `p x q` eigenbasis.
+
+- lambda_sd:
+
+  Standard deviation of log-normal record-specific eigenvalue
+  perturbations.
+
+- seed:
+
+  Optional seed.
 
 ## Value
 

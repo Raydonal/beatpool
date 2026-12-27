@@ -10,21 +10,21 @@ plot_beats(X, n = 100L, colour = NULL, alpha = 0.25)
 
 ## Arguments
 
-  - X:
-    
-    A beat matrix.
+- X:
 
-  - n:
-    
-    Maximum number of beats to draw.
+  A beat matrix.
 
-  - colour:
-    
-    Optional vector of labels used to colour the beats.
+- n:
 
-  - alpha:
-    
-    Line transparency.
+  Maximum number of beats to draw.
+
+- colour:
+
+  Optional vector of labels used to colour the beats.
+
+- alpha:
+
+  Line transparency.
 
 ## Value
 

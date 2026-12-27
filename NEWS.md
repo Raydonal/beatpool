@@ -1,3 +1,22 @@
+# beatpool 0.3.1
+
+* New article step `06_simulation.R`: a Monte Carlo study with known groups of
+  records (separation, number of records and truncation of the transmitted
+  moments), writing `sim_reps.csv`, `sim_summary.csv`, `values_sim.tex` and
+  `tab_sim.tex`.
+
+* New article step `07_lowcomplexity.R` (exploratory): shared bases rounded to
+  entries in {0, ±1} or {0, ±1/2, ±1}, with the scale chosen by the receiver
+  from the moments alone, writing `lowcomplexity.csv`, `values_lc.tex` and
+  `tab_lowcomplexity.tex`. It reuses the seeds of step 2, so its exact bases
+  match the published ones.
+
+* A test of `pool_shared()` compared a subspace distance with zero to within
+  1e-8, which rounding exceeded on some BLAS builds; the tolerance is now 1e-6.
+
+* `run_all.R` runs both new steps. No function of the package changes, and the
+  results of steps 1 to 5 are unchanged.
+
 # beatpool 0.3.0
 
 * In the table and figure of bit rates written by the article scripts, local

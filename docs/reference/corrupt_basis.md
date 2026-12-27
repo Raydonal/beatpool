@@ -10,17 +10,17 @@ corrupt_basis(Q, mode = c("sign", "permutation", "both"), seed = NULL)
 
 ## Arguments
 
-  - Q:
-    
-    A basis matrix.
+- Q:
 
-  - mode:
-    
-    One of `"sign"`, `"permutation"` or `"both"`.
+  A basis matrix.
 
-  - seed:
-    
-    Optional seed.
+- mode:
+
+  One of `"sign"`, `"permutation"` or `"both"`.
+
+- seed:
+
+  Optional seed.
 
 ## Value
 

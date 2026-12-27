@@ -27,58 +27,58 @@ pool_bases(
 
 ## Arguments
 
-  - bases:
-    
-    A list of matrices or `bp_basis` objects.
+- bases:
 
-  - method:
-    
-    One of `"procrustes"`, `"bar"`, `"qr"` or `"mean"`.
+  A list of matrices or `bp_basis` objects.
 
-  - align:
-    
-    Align the bases before pooling. Alignment removes the sign,
-    permutation and rotation indeterminacy of principal components.
+- method:
 
-  - ref:
-    
-    Reference used by the one-step alignment: an integer index into
-    `bases`, or a matrix. Ignored when `iterations > 1`.
+  One of `"procrustes"`, `"bar"`, `"qr"` or `"mean"`.
 
-  - iterations:
-    
-    Number of alignment/pooling iterations. Values greater than one run
-    generalised Procrustes analysis.
+- align:
 
-  - q:
-    
-    Number of components to pool. Defaults to the smallest number of
-    columns among the inputs.
+  Align the bases before pooling. Alignment removes the sign,
+  permutation and rotation indeterminacy of principal components.
 
-  - data:
-    
-    Optional list of beat matrices used to order the pooled columns by
-    average explained variance.
+- ref:
 
-  - weights:
-    
-    Optional record weights.
+  Reference used by the one-step alignment: an integer index into
+  `bases`, or a matrix. Ignored when `iterations > 1`.
 
-  - tol:
-    
-    Convergence tolerance for the iterative algorithm.
+- iterations:
 
-  - max\_iter:
-    
-    Maximum number of iterations.
+  Number of alignment/pooling iterations. Values greater than one run
+  generalised Procrustes analysis.
 
-  - robust:
-    
-    Apply robust reweighting to downweight outlying records.
+- q:
 
-  - robust\_c:
-    
-    Tuning constant for the robust weights.
+  Number of components to pool. Defaults to the smallest number of
+  columns among the inputs.
+
+- data:
+
+  Optional list of beat matrices used to order the pooled columns by
+  average explained variance.
+
+- weights:
+
+  Optional record weights.
+
+- tol:
+
+  Convergence tolerance for the iterative algorithm.
+
+- max_iter:
+
+  Maximum number of iterations.
+
+- robust:
+
+  Apply robust reweighting to downweight outlying records.
+
+- robust_c:
+
+  Tuning constant for the robust weights.
 
 ## Value
 

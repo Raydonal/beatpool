@@ -18,25 +18,25 @@ pool_covariance(
 
 ## Arguments
 
-  - X\_list:
-    
-    A list of beat matrices.
+- X_list:
 
-  - q:
-    
-    Number of components.
+  A list of beat matrices.
 
-  - weights:
-    
-    Optional record weights.
+- q:
 
-  - center:
-    
-    Center each record before computing its covariance.
+  Number of components.
 
-  - return\_cov:
-    
-    Return the assembled covariance matrix as well.
+- weights:
+
+  Optional record weights.
+
+- center:
+
+  Center each record before computing its covariance.
+
+- return_cov:
+
+  Return the assembled covariance matrix as well.
 
 ## Value
 

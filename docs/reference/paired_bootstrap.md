@@ -10,25 +10,25 @@ paired_bootstrap(x, y, B = 2000L, conf = 0.95, seed = NULL)
 
 ## Arguments
 
-  - x:
-    
-    Numeric vector for method one.
+- x:
 
-  - y:
-    
-    Numeric vector for method two, paired with `x`.
+  Numeric vector for method one.
 
-  - B:
-    
-    Number of bootstrap replicates.
+- y:
 
-  - conf:
-    
-    Confidence level.
+  Numeric vector for method two, paired with `x`.
 
-  - seed:
-    
-    Optional seed.
+- B:
+
+  Number of bootstrap replicates.
+
+- conf:
+
+  Confidence level.
+
+- seed:
+
+  Optional seed.
 
 ## Value
 

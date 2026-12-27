@@ -11,25 +11,25 @@ read_wfdb(record, dir = ".", channels = NULL, from = 1L, to = NULL)
 
 ## Arguments
 
-  - record:
-    
-    Record name (e.g. `"100"`).
+- record:
 
-  - dir:
-    
-    Directory containing the `.hea` and `.dat` files.
+  Record name (e.g. `"100"`).
 
-  - channels:
-    
-    Integer vector of channels to return; `NULL` returns all.
+- dir:
 
-  - from:
-    
-    First sample (1-based) to return.
+  Directory containing the `.hea` and `.dat` files.
 
-  - to:
-    
-    Last sample (1-based) to return; `NULL` returns to the end.
+- channels:
+
+  Integer vector of channels to return; `NULL` returns all.
+
+- from:
+
+  First sample (1-based) to return.
+
+- to:
+
+  Last sample (1-based) to return; `NULL` returns to the end.
 
 ## Value
 

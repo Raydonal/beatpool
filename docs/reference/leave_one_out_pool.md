@@ -17,29 +17,29 @@ leave_one_out_pool(
 
 ## Arguments
 
-  - bases:
-    
-    A list of bases.
+- bases:
 
-  - data:
-    
-    Optional list of beat matrices for column ordering.
+  A list of bases.
 
-  - method:
-    
-    Pooling method.
+- data:
 
-  - align:
-    
-    Align before pooling.
+  Optional list of beat matrices for column ordering.
 
-  - iterations:
-    
-    Number of GPA iterations.
+- method:
 
-  - q:
-    
-    Number of components.
+  Pooling method.
+
+- align:
+
+  Align before pooling.
+
+- iterations:
+
+  Number of GPA iterations.
+
+- q:
+
+  Number of components.
 
 ## Value
 

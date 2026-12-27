@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">beatpool</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,13 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.3.1" id="beatpool-031">beatpool 0.3.1<a class="anchor" aria-label="anchor" href="#beatpool-031"></a></h2>
+<ul><li><p>New article step <code>06_simulation.R</code>: a Monte Carlo study with known groups of records (separation, number of records and truncation of the transmitted moments), writing <code>sim_reps.csv</code>, <code>sim_summary.csv</code>, <code>values_sim.tex</code> and <code>tab_sim.tex</code>.</p></li>
+<li><p>New article step <code>07_lowcomplexity.R</code> (exploratory): shared bases rounded to entries in {0, ±1} or {0, ±1/2, ±1}, with the scale chosen by the receiver from the moments alone, writing <code>lowcomplexity.csv</code>, <code>values_lc.tex</code> and <code>tab_lowcomplexity.tex</code>. It reuses the seeds of step 2, so its exact bases match the published ones.</p></li>
+<li><p>A test of <code><a href="../reference/pool_shared.html">pool_shared()</a></code> compared a subspace distance with zero to within 1e-8, which rounding exceeded on some BLAS builds; the tolerance is now 1e-6.</p></li>
+<li><p><code>run_all.R</code> runs both new steps. No function of the package changes, and the results of steps 1 to 5 are unchanged.</p></li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="beatpool-030">beatpool 0.3.0<a class="anchor" aria-label="anchor" href="#beatpool-030"></a></h2>
 <ul><li><p>In the table and figure of bit rates written by the article scripts, local PCA is labelled “Local PCA, basis sent”: there it pays for its basis and is no longer an oracle. No number changes.</p></li>
 <li><p>New <code><a href="../reference/cv_shared.html">cv_shared()</a></code>: the receiver chooses the number of shared bases by leave-one-group-out cross-validation on the transmitted moments alone. Since each normalised beat has unit norm, <code>tr(R_h) = 1</code>, and the error of any basis on a record is known to within the tail <code>1 - sum(values)</code> of its moment.</p></li>
@@ -64,7 +71,8 @@
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="beatpool-010">beatpool 0.1.0<a class="anchor" aria-label="anchor" href="#beatpool-010"></a></h2>
-<ul><li>First version: moment pooling, direction pooling, hierarchical pooling, residual imputation, metrics, simulation and a WFDB reader in R.</li></ul></div>
+<ul><li>First version: moment pooling, direction pooling, hierarchical pooling, residual imputation, metrics, simulation and a WFDB reader in R.</li>
+</ul></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

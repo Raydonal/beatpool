@@ -12,13 +12,13 @@ dhmt_basis(p, b = 1)
 
 ## Arguments
 
-  - p:
-    
-    Number of time samples.
+- p:
 
-  - b:
-    
-    Bandwidth parameter.
+  Number of time samples.
+
+- b:
+
+  Bandwidth parameter.
 
 ## Value
 

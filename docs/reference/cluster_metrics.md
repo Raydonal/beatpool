@@ -10,13 +10,13 @@ cluster_metrics(cluster, truth)
 
 ## Arguments
 
-  - cluster:
-    
-    Cluster labels.
+- cluster:
 
-  - truth:
-    
-    True labels.
+  Cluster labels.
+
+- truth:
+
+  True labels.
 
 ## Value
 

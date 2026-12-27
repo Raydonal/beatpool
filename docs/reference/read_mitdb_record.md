@@ -17,29 +17,29 @@ read_mitdb_record(
 
 ## Arguments
 
-  - record:
-    
-    Record name, e.g. `"100"`.
+- record:
 
-  - data\_dir:
-    
-    Directory containing `<record>.csv` and `atr/<record>.atr`.
+  Record name, e.g. `"100"`.
 
-  - lead:
-    
-    ECG lead to use.
+- data_dir:
 
-  - wsize:
-    
-    Half-window size.
+  Directory containing `<record>.csv` and `atr/<record>.atr`.
 
-  - normalize:
-    
-    Normalisation method.
+- lead:
 
-  - drop\_first\_last:
-    
-    Drop the first and last annotated beats.
+  ECG lead to use.
+
+- wsize:
+
+  Half-window size.
+
+- normalize:
+
+  Normalisation method.
+
+- drop_first_last:
+
+  Drop the first and last annotated beats.
 
 ## Value
 

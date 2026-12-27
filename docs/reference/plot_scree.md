@@ -10,17 +10,17 @@ plot_scree(values, cumulative = TRUE, labels = NULL)
 
 ## Arguments
 
-  - values:
-    
-    A numeric vector or a list of numeric vectors.
+- values:
 
-  - cumulative:
-    
-    Plot cumulative proportions.
+  A numeric vector or a list of numeric vectors.
 
-  - labels:
-    
-    Optional names for the list entries.
+- cumulative:
+
+  Plot cumulative proportions.
+
+- labels:
+
+  Optional names for the list entries.
 
 ## Value
 
