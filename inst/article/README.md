@@ -15,7 +15,7 @@ source(system.file("article", "run_all.R", package = "beatpool"))
 |---|---|---|
 | 1 | `01_data.R` | downloads the MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia and St Petersburg INCART databases from PhysioNet, the 49 industry portfolios of the Kenneth R. French data library and the FRED recession indicator; writes `beats_*.rds` and `corpora.csv` |
 | 2 | `02_heldout.R` | held-out errors, rate-distortion grid, basis choice and the normal-versus-ventricular task (`<corpus>_*.csv`) |
-| 2b | `05_choose_C.R` | exploratory: number of shared bases chosen at the receiver by `cv_shared()` within each held-out fold (`<corpus>_cvheld.csv`, `_cvfold.csv`, `_cvall.csv`); about an hour with 4 cores |
+| 2b | `05_choose_C.R` | exploratory: number of shared bases chosen at the receiver by `cv_shared()` within each held-out fold (`<corpus>_cvheld.csv`, `_cvfold.csv`, `_cvall.csv`); about 80 minutes with 4 cores |
 | 3 | `03_summary.R` | paired bootstrap intervals (`rules.csv`), means, rates, LaTeX tables and `values.tex` |
 | 4 | `04_figures.R` | the figures of the article (PDF) |
 | 6 | `06_simulation.R` | Monte Carlo study with known groups of records (`sim_reps.csv`, `sim_summary.csv`, `values_sim.tex`, `tab_sim.tex`); about two hours with 4 cores, and `BP_SIM_REUSE=1` rebuilds the summary, values and table from the stored replicates |

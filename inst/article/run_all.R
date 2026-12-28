@@ -3,11 +3,11 @@
 ##   Rscript -e 'source(system.file("article", "run_all.R", package = "beatpool"))'
 ##
 ## Environment variables: BP_DATA (downloads, default "data"), BP_OUT (results,
-## default "article-output") and BP_CORES (default 4). With 4 cores the whole
-## run takes about 20 minutes after the downloads, plus about an hour for the
-## exploratory step 5, about two hours for the simulation (step 6) and a few
-## minutes for the multiplication-free bases (step 7). Set OPENBLAS_NUM_THREADS=1
-## when the BLAS is multithreaded.
+## default "article-output") and BP_CORES (default 4). With 4 cores, steps 1 to 4
+## take about 20 minutes after the downloads, the exploratory step 5 about 80
+## minutes, the simulation (step 6) about two hours and the multiplication-free
+## bases (step 7) a few minutes, so the whole run takes more than three hours.
+## Set OPENBLAS_NUM_THREADS=1 when the BLAS is multithreaded.
 
 dir <- Sys.getenv("BP_ARTICLE", system.file("article", package = "beatpool"))
 Sys.setenv(BP_ARTICLE = dir)
